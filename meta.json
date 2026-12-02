@@ -1,0 +1,9 @@
+{
+  "name": "JSON is Coming",
+  "subdomain": "json.michels.world",
+  "tagline": "But Still Thursday though.",
+  "description": "Liest, bearbeitet und erstellt JSON (und CSV/XML/YAML) in vier synchronisierten Ansichten – Tree, Code, Graph, Table.",
+  "icon": "TODO (im Header kein Logo-Bild gefunden, evtl. /favicon-32x32.png oder /apple-touch-icon.png nutzen)",
+  "version": "0.3.1",
+  "tags": ["json", "editor", "daten"]
+}
