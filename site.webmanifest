@@ -1,0 +1,23 @@
+{
+  "name": "JSON is Coming",
+  "short_name": "JSON is Coming",
+  "description": "But Still Thursday though. Read, edit and create JSON entirely in your browser.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#131313",
+  "background_color": "#131313",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

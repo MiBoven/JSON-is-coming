@@ -26,6 +26,7 @@ A privacy-friendly web app for reading, editing, and creating JSON files — ent
 - "Close file" clears the autosaved session for that file — download first if you want to keep it
 - Dark mode by default, with a light mode toggle, and a fullscreen button
 - Mobile-first layout — all four views and every action are usable from a phone
+- Installable as an app on Android/desktop Chrome and iOS Safari, and works offline afterwards (see [Installing as an app](#installing-as-an-app-pwa) below)
 - 100% client-side: no backend, no analytics, no file ever leaves the device
 
 ## Format conventions & known limitations
@@ -82,59 +83,30 @@ The `examples/` folder has five ready-made JSON files to try every view against:
 | `04-deeply-nested.json` | 5+ levels deep — stress-tests Tree and Graph |
 | `05-edge-cases.json` | Empty object/array, unicode, big numbers, mixed-type array |
 
+## Installing as an app (PWA)
+
+The app is installable — on Android/desktop Chrome via the menu's "Install app" option, on iOS Safari via the Share sheet's "Add to Home Screen". It then opens as a standalone app icon, and `sw.js` caches the app's own files so it keeps working without a connection afterwards.
+
+`site.webmanifest` and the six icon files it references (`favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`) all live at the repo root and are included — nothing extra to add here.
+
 ## Files
 
 - `index.html` — markup and screen structure
 - `style.css` — all styling
-- `app.js` — app logic (state, the four views, file/paste/new handling, export)
+- `app.js` — app logic (state, the four views, file/paste/new handling, import/export, menu)
+- `site.webmanifest` — web app manifest (installability)
+- `sw.js` — service worker (offline caching)
+- `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png` — app icons
 - `examples/` — sample JSON files, see above
 - `vendor/codemirror/` — not included, add yourself (see [Vendoring CodeMirror](#vendoring-codemirror))
+- `vendor/js-yaml/` — not included, add yourself (see [Vendoring js-yaml](#vendoring-js-yaml-for-yaml-importexport))
+- `CHANGELOG.md` — version history
 - Push everything to the repo root, keeping the relative folder structure
-
-## Favicon
-
-`index.html` already references these files at the repo root (add them yourself — they aren't included):
-
-- `favicon.ico`
-- `favicon-16x16.png`
-- `favicon-32x32.png`
-- `apple-touch-icon.png` (180×180, used for "Add to Home Screen" on iOS)
-
-If any file is missing, browsers just silently skip it — nothing breaks, you'll just see a generic icon until they're added.
 
 ## Browser support
 
-Works in all modern browsers (Chrome, Safari, Firefox, Edge). Uses `navigator.clipboard` for the Copy button, `Blob`/`URL.createObjectURL` for downloads, and inline SVG for the Graph view — all standard in current browsers.
+Works in all modern browsers (Chrome, Safari, Firefox, Edge). Uses `navigator.clipboard` for the Copy button, `Blob`/`URL.createObjectURL` for downloads, the native `DOMParser`/`XMLSerializer` for XML, and inline SVG for the Graph view — all standard in current browsers.
 
 ## Changelog
 
-### 0.3.1 — 2026-09-04
-- Fixed: the `js-yaml` vendor file was never actually loaded by the page — `index.html` was missing its `<script>` tag, so YAML import/export kept showing the "missing library" message even after the file was correctly placed in `vendor/js-yaml/`
-
-### 0.3.0 — 2026-09-03
-- New header menu (⋮, top right): Import (auto-detecting multi-format), Export (JSON/CSV/XML/YAML), and About
-- Import and the drag/drop zones now accept JSON, JSON5/JSONC, CSV, XML, and YAML, auto-detected by file extension
-- The Code view and pasted JSON now tolerate comments and trailing commas (JSONC-style)
-- Added CSV export/import (nested objects via dot-notation columns) and XML export/import (via the browser's native DOMParser/XMLSerializer, no extra library needed)
-- Added optional YAML support via a vendored `js-yaml` (see below) — everything else works without it
-- Compare now works across mixed formats too, since every format is parsed down to the same internal structure first
-- Excel/.xlsx and OpenOffice/.ods were considered and intentionally left out — see Roadmap
-
-### 0.2.0 — 2026-09-03
-- Undo/redo with full multi-step history, keyboard shortcuts included
-- Autosave to `localStorage`; the current file is restored automatically on next visit
-- Compare two JSON files: pick/drop two at once, or add a second file via the persistent post-load dropzone and choose "Compare" instead of "Replace" — shows a color-coded, path-by-path diff
-- Graph view now auto-fits to the visible width on open and on tab switch, with manual +/−/Fit zoom controls
-- Code view gets a dark theme that follows the app's Dark Mode
-- Tabs reordered to Tree, Code (visually highlighted), Graph, Table
-- Toolbar reworked: Copy/Download are now self-drawn SVG icon buttons, the close action is now a clearly labeled "Close file" button
-- Click the filename in the toolbar to rename it
-- Fixed a startup crash: the theme toggle referenced the Code editor variable before it was declared
-
-### 0.1.0 — 2026-09-03 — Initial release
-- Load via file upload/drag & drop, paste, or start a new empty JSON
-- Four synchronized, editable views: Tree, Table, Code, Graph
-- Type switching, key rename, add/delete keys and items from every view
-- Live JSON validation with inline error messages
-- Download as `.json` and copy to clipboard
-- Five example JSON files covering flat, nested, array, deep, and edge-case structures
+See [CHANGELOG.md](CHANGELOG.md).
