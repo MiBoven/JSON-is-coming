@@ -87,16 +87,18 @@ The `examples/` folder has five ready-made JSON files to try every view against:
 
 The app is installable — on Android/desktop Chrome via the menu's "Install app" option, on iOS Safari via the Share sheet's "Add to Home Screen". It then opens as a standalone app icon, and `sw.js` caches the app's own files so it keeps working without a connection afterwards.
 
-`site.webmanifest` and the six icon files it references (`favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`) all live at the repo root and are included — nothing extra to add here.
+`manifest.json` lives at the repo root; the five PNG icons it (and the `<link>` tags in `index.html`) reference live in `icons/`, matching the rest of the suite — `favicon.ico` is the one icon file that stays at the repo root, for crawler compatibility. All of this is included — nothing extra to add here.
 
 ## Files
 
 - `index.html` — markup and screen structure
 - `style.css` — all styling
 - `app.js` — app logic (state, the four views, file/paste/new handling, import/export, menu)
-- `site.webmanifest` — web app manifest (installability)
+- `manifest.json` — web app manifest (installability)
+- `meta.json` — app metadata (name, tagline, description, icon, version, tags) read by the `apps.michels.world` listing
 - `sw.js` — service worker (offline caching)
-- `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png` — app icons
+- `favicon.ico` — at the repo root for crawlers
+- `icons/` — `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`
 - `examples/` — sample JSON files, see above
 - `vendor/codemirror/` — not included, add yourself (see [Vendoring CodeMirror](#vendoring-codemirror))
 - `vendor/js-yaml/` — not included, add yourself (see [Vendoring js-yaml](#vendoring-js-yaml-for-yaml-importexport))

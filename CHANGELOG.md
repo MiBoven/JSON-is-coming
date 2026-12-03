@@ -1,5 +1,13 @@
 # Changelog
 
+### 0.5.1 — 2026-12-03 — Icons folder, manifest.json, meta.json, Open Graph
+- Moved the 5 PNG icons into an `icons/` subfolder, matching the rest of the suite (`favicon.ico` stays at the repo root); this is also what the `apps.michels.world` listing and other apps expect
+- Renamed `site.webmanifest` back to `manifest.json` — the actual suite-wide name, confirmed via Scanager and Videcutto (my earlier assumption that `site.webmanifest` was the standard was wrong)
+- Added Open Graph tags (`og:title`, `og:description`, `og:image`, `og:url`) plus a `<meta name="description">`, so link previews (e.g. WhatsApp) show the app icon and a description instead of a bare link
+- Added a `meta.json` at the repo root (name, subdomain, tagline, description, icon, version, tags) — read by the `apps.michels.world` listing for this app's icon and description
+- The About modal now shows the app logo above the title, matching Videcutto
+- All icon references in `index.html` and `sw.js` updated to the new `icons/` paths
+
 ### 0.5.0 — 2026-12-03 — Header redesign to match the suite
 - Header now uses the shared brand-block layout (logo + title/subtitle) used across the michels.world apps; clicking the logo/title area closes the current file or cancels a compare, acting as "Home"
 - The fullscreen and menu header buttons now use SVG icons instead of the ⛶/⋮ text characters

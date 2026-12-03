@@ -4,14 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#131313">
+<meta name="description" content="Read, edit and create JSON entirely in your browser — nothing is uploaded.">
+<meta property="og:title" content="JSON is Coming">
+<meta property="og:description" content="But Still Thursday though. Read, edit and create JSON entirely in your browser.">
+<meta property="og:image" content="https://json.michels.world/icons/android-chrome-512x512.png">
+<meta property="og:url" content="https://json.michels.world/">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JSON is Coming">
-<link rel="manifest" href="site.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="vendor/codemirror/codemirror.css">
 <link rel="stylesheet" href="style.css">
 <title>JSON is Coming</title>
@@ -20,7 +26,7 @@
 
 <header>
   <div class="brand" id="brand" role="button" tabindex="0" title="Home" aria-label="JSON is Coming — home">
-    <img src="/android-chrome-192x192.png" alt="" class="brand-logo" width="40" height="40">
+    <img src="/icons/android-chrome-192x192.png" alt="" class="brand-logo" width="40" height="40">
     <div class="brand-text">
       <h1>JSON is Coming</h1>
       <p class="sub">But Still Thursday though</p>
@@ -53,10 +59,11 @@
 
 <div class="about-modal-bg" id="aboutModalBg">
   <div class="about-modal">
+    <img src="/icons/android-chrome-192x192.png" alt="" class="about-logo">
     <h2>JSON is Coming</h2>
     <p class="about-tagline">But Still Thursday though.</p>
     <p>A privacy-friendly app for reading, editing and creating JSON — entirely in your browser. Nothing is ever uploaded anywhere.</p>
-    <p class="about-version">Version <span id="aboutVersion">0.5.0</span></p>
+    <p class="about-version">Version <span id="aboutVersion">0.5.1</span></p>
     <button class="secondary-btn" id="aboutCloseBtn">Close</button>
   </div>
 </div>
@@ -169,7 +176,7 @@
   </div>
 </section>
 
-<footer>JSON is Coming · v0.5.0</footer>
+<footer>JSON is Coming · v0.5.1</footer>
 
 <script src="vendor/codemirror/codemirror.js"></script>
 <script src="vendor/codemirror/javascript.js"></script>
