@@ -12,21 +12,36 @@ let suppressHistory = false;
 
 // ---------- Theme & fullscreen ----------
 const htmlEl = document.documentElement;
-const themeToggle = document.getElementById('themeToggle');
+const themeItem = document.getElementById('themeItem');
+const themeLabel = document.getElementById('themeLabel');
 function setTheme(t) {
   htmlEl.setAttribute('data-theme', t);
   localStorage.setItem('jsoniscoming-theme', t);
-  themeToggle.textContent = t === 'dark' ? '◐' : '◑';
+  themeLabel.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
   if (cmEditor) cmEditor.setOption('theme', t === 'dark' ? 'jsoniscoming-dark' : 'default');
 }
 setTheme(localStorage.getItem('jsoniscoming-theme') || 'dark');
-themeToggle.addEventListener('click', () => {
+themeItem.addEventListener('click', () => {
   setTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  closeMenu();
 });
 
 document.getElementById('fullscreenToggle').addEventListener('click', () => {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
   else document.exitFullscreen();
+});
+
+// ---------- Brand block: acts as "home" (closes the open file / cancels a compare) ----------
+function goHome() {
+  if (document.getElementById('compareScreen').style.display !== 'none') {
+    document.getElementById('cancelCompareBtn').click();
+  } else if (document.getElementById('appScreen').style.display !== 'none') {
+    document.getElementById('backBtn').click();
+  }
+}
+document.getElementById('brand').addEventListener('click', goHome);
+document.getElementById('brand').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goHome(); }
 });
 
 // ---------- Path helpers ----------
@@ -1180,7 +1195,7 @@ document.getElementById('postLoadCompareBtn').addEventListener('click', () => {
 });
 document.getElementById('postLoadCancelBtn').addEventListener('click', hidePostLoadPrompt);
 
-// ---------- Header menu: Import / Export / About ----------
+// ---------- Header menu: Theme / Import / Export / About ----------
 const menuToggle = document.getElementById('menuToggle');
 const menuDropdown = document.getElementById('menuDropdown');
 const menuExportToggle = document.getElementById('menuExportToggle');

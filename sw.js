@@ -2,7 +2,7 @@
 // working offline. Each file is cached independently, so a missing optional
 // vendor file (CodeMirror/js-yaml, if not added yet) never breaks caching of
 // the rest.
-const CACHE_NAME = 'jsoniscoming-v0.4.1';
+const CACHE_NAME = 'jsoniscoming-v0.5.0';
 const APP_SHELL = [
   './',
   './index.html',

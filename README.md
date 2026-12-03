@@ -20,11 +20,11 @@ A privacy-friendly web app for reading, editing, and creating JSON files — ent
 - **Undo/redo** with full multi-step history (toolbar buttons, plus Ctrl/Cmd+Z and Ctrl/Cmd+Y or Shift+Ctrl/Cmd+Z)
 - **Autosave**: your file is saved to `localStorage` after every change and restored automatically next time you open the app — even after closing the tab or the whole browser
 - **Compare two files**: select or drop two files at once on the welcome screen (any mix of the supported formats — everything is parsed to the same internal structure first), or drop a second file into the small dropzone that stays above the toolbar once a file is loaded and choose "Compare" instead of "Replace", to see a path-by-path diff, color-coded by added/removed/changed, with a toggle to also show unchanged values; pick either file to continue editing it
-- **Menu (⋮, top right)**: Import (same auto-detecting multi-format import as the dropzones), Export (choose JSON, CSV, XML, or YAML), and About (app name, version)
+- **Menu (⋮, top right)**: Dark/Light mode toggle, Import (same auto-detecting multi-format import as the dropzones), Export (choose JSON, CSV, XML, or YAML), and About (app name, version)
 - Invalid JSON (typed in the Code view, or pasted) is caught immediately with an error message — nothing is lost, you just get pointed at the mistake
 - Quick Copy/Download icon buttons in the toolbar always work with plain JSON; the menu's Export offers all four formats
 - "Close file" clears the autosaved session for that file — download first if you want to keep it
-- Dark mode by default, with a light mode toggle, and a fullscreen button
+- Dark mode by default (toggle in the ⋮ menu), and a fullscreen button in the header
 - Mobile-first layout — all four views and every action are usable from a phone
 - Installable as an app on Android/desktop Chrome and iOS Safari, and works offline afterwards (see [Installing as an app](#installing-as-an-app-pwa) below)
 - 100% client-side: no backend, no analytics, no file ever leaves the device

@@ -1,5 +1,11 @@
 # Changelog
 
+### 0.5.0 — 2026-12-03 — Header redesign to match the suite
+- Header now uses the shared brand-block layout (logo + title/subtitle) used across the michels.world apps; clicking the logo/title area closes the current file or cancels a compare, acting as "Home"
+- The fullscreen and menu header buttons now use SVG icons instead of the ⛶/⋮ text characters
+- The dark/light mode toggle moved out of its own header button into the ⋮ menu (now the first item), matching the suite convention
+- Purely structural/visual — no changes to editing, import/export, or storage behavior
+
 ### 0.4.1 — 2026-12-03 — Real PWA icons and manifest
 - Added the real app icons: `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png` — the app is now actually installable (Chrome requires real 192 and 512 icons, not just a manifest)
 - Replaced the placeholder `manifest.json` with `site.webmanifest`, matching the naming used across the rest of the michels.world suite; `index.html` and `sw.js` updated to reference it
