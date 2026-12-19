@@ -30,6 +30,10 @@ document.getElementById('fullscreenToggle').addEventListener('click', () => {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
   else document.exitFullscreen();
 });
+document.addEventListener('fullscreenchange', () => {
+  htmlEl.classList.toggle('is-fullscreen', !!document.fullscreenElement);
+  sizeCodeView();
+});
 
 // ---------- Brand block: acts as "home" (closes the open file / cancels a compare) ----------
 function goHome() {
@@ -122,33 +126,6 @@ function changeType(path, newType) {
   if (path.length === 0) root = nv;
   else setAtPath(root, path, nv);
   afterChange();
-}
-
-// ---------- Shared value/type control (used by table + graph views) ----------
-function buildValueCellControls(value, path, type) {
-  const wrap = document.createElement('span');
-  wrap.className = 'value-cell-controls';
-
-  const typeSelect = document.createElement('select');
-  typeSelect.className = 'mini-type-select';
-  ['string', 'number', 'boolean', 'null', 'object', 'array'].forEach((t) => {
-    const opt = document.createElement('option');
-    opt.value = t;
-    opt.textContent = t;
-    if (t === type) opt.selected = true;
-    typeSelect.appendChild(opt);
-  });
-  typeSelect.addEventListener('change', () => changeType(path, typeSelect.value));
-  wrap.appendChild(typeSelect);
-
-  if (type !== 'object' && type !== 'array') {
-    const input = document.createElement('input');
-    input.className = 'table-value-input';
-    input.value = type === 'string' ? value : JSON.stringify(value);
-    input.addEventListener('change', () => updateValue(path, input.value, type));
-    wrap.appendChild(input);
-  }
-  return wrap;
 }
 
 // ---------- Tree view ----------
@@ -270,274 +247,6 @@ function renderTreeNode(keyLabel, value, path, isRoot) {
   return row;
 }
 
-// ---------- Table view (nested tables) ----------
-function renderTable() {
-  const container = document.getElementById('viewTable');
-  container.innerHTML = '';
-  const type = typeOf(root);
-  if (type !== 'object' && type !== 'array') {
-    const wrap = document.createElement('div');
-    wrap.className = 'table-primitive-root';
-    wrap.appendChild(buildValueCellControls(root, [], type));
-    container.appendChild(wrap);
-    return;
-  }
-  container.appendChild(buildTableForValue(root, []));
-}
-
-function buildTableForValue(value, path) {
-  const type = typeOf(value);
-  const table = document.createElement('table');
-  table.className = 'nested-table';
-  const keys = type === 'array' ? value.map((_, i) => i) : Object.keys(value);
-
-  keys.forEach((k) => {
-    const tr = document.createElement('tr');
-
-    const keyTd = document.createElement('td');
-    keyTd.className = 'table-key-cell';
-    if (type === 'array') {
-      keyTd.textContent = '[' + k + ']';
-    } else {
-      const keyInput = document.createElement('input');
-      keyInput.className = 'table-key-input';
-      keyInput.value = k;
-      keyInput.addEventListener('change', () => renameKey(path.concat([k]), keyInput.value));
-      keyTd.appendChild(keyInput);
-    }
-
-    const valTd = document.createElement('td');
-    valTd.className = 'table-value-cell';
-    const childVal = value[k];
-    const childType = typeOf(childVal);
-    if (childType === 'object' || childType === 'array') {
-      valTd.appendChild(buildValueCellControls(childVal, path.concat([k]), childType));
-      valTd.appendChild(buildTableForValue(childVal, path.concat([k])));
-    } else {
-      valTd.appendChild(buildValueCellControls(childVal, path.concat([k]), childType));
-    }
-
-    const actionTd = document.createElement('td');
-    actionTd.className = 'table-action-cell';
-    const delBtn = document.createElement('button');
-    delBtn.className = 'mini-btn danger';
-    delBtn.textContent = '×';
-    delBtn.addEventListener('click', () => { deleteAtPath(root, path.concat([k])); afterChange(); });
-    actionTd.appendChild(delBtn);
-
-    tr.appendChild(keyTd);
-    tr.appendChild(valTd);
-    tr.appendChild(actionTd);
-    table.appendChild(tr);
-  });
-
-  const addTr = document.createElement('tr');
-  const addTd = document.createElement('td');
-  addTd.colSpan = 3;
-  const addBtn = document.createElement('button');
-  addBtn.className = 'mini-btn';
-  addBtn.textContent = type === 'array' ? '+ Add item' : '+ Add key';
-  addBtn.addEventListener('click', () => {
-    if (type === 'array') value.push('');
-    else value[uniqueKey(value, 'newKey')] = '';
-    afterChange();
-  });
-  addTd.appendChild(addBtn);
-  addTr.appendChild(addTd);
-  table.appendChild(addTr);
-
-  return table;
-}
-
-// ---------- Graph view ----------
-let graphZoom = 1;
-let graphNaturalWidth = 0;
-let graphNaturalHeight = 0;
-
-function maxDepth(value, depth) {
-  depth = depth || 0;
-  const type = typeOf(value);
-  if (type !== 'object' && type !== 'array') return depth;
-  const values = type === 'array' ? value : Object.values(value);
-  if (values.length === 0) return depth;
-  return Math.max.apply(null, values.map((v) => maxDepth(v, depth + 1)));
-}
-
-function truncateLabel(s) {
-  s = String(s);
-  return s.length > 12 ? s.slice(0, 11) + '…' : s;
-}
-
-function renderGraph() {
-  const container = document.getElementById('graphCanvas');
-  container.innerHTML = '';
-
-  const nodes = [];
-  const edges = [];
-  let leafCounter = 0;
-  const levelHeight = 90;
-  const leafWidth = 130;
-
-  function walk(value, path, depth, parentId) {
-    const id = path.join('.') || '::root::';
-    const type = typeOf(value);
-    let x;
-    if (type === 'object' || type === 'array') {
-      const keys = type === 'array' ? value.map((_, i) => i) : Object.keys(value);
-      if (keys.length === 0) {
-        x = leafCounter * leafWidth;
-        leafCounter++;
-      } else {
-        const startLeaf = leafCounter;
-        keys.forEach((k) => walk(value[k], path.concat([k]), depth + 1, id));
-        const endLeaf = leafCounter;
-        x = ((startLeaf + endLeaf - 1) / 2) * leafWidth;
-      }
-    } else {
-      x = leafCounter * leafWidth;
-      leafCounter++;
-    }
-    nodes.push({ id, path, label: path.length ? String(path[path.length - 1]) : 'root', type, x, y: depth * levelHeight });
-    if (parentId !== null) edges.push({ from: parentId, to: id });
-  }
-  walk(root, [], 0, null);
-
-  const width = Math.max(320, leafCounter * leafWidth + 40);
-  const height = (maxDepth(root) + 1) * levelHeight + 60;
-  graphNaturalWidth = width;
-  graphNaturalHeight = height;
-
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(svgNS, 'svg');
-  svg.setAttribute('width', width);
-  svg.setAttribute('height', height);
-  svg.classList.add('graph-svg');
-
-  edges.forEach((e) => {
-    const fromNode = nodes.find((n) => n.id === e.from);
-    const toNode = nodes.find((n) => n.id === e.to);
-    if (!fromNode || !toNode) return;
-    const line = document.createElementNS(svgNS, 'line');
-    line.setAttribute('x1', fromNode.x + 40 + 20);
-    line.setAttribute('y1', fromNode.y + 36 + 20);
-    line.setAttribute('x2', toNode.x + 40 + 20);
-    line.setAttribute('y2', toNode.y + 20);
-    line.setAttribute('class', 'graph-edge');
-    svg.appendChild(line);
-  });
-
-  nodes.forEach((n) => {
-    const g = document.createElementNS(svgNS, 'g');
-    g.setAttribute('class', 'graph-node type-' + n.type);
-    g.setAttribute('transform', 'translate(' + (n.x + 20) + ',' + (n.y + 10) + ')');
-    const rect = document.createElementNS(svgNS, 'rect');
-    rect.setAttribute('width', 80);
-    rect.setAttribute('height', 36);
-    rect.setAttribute('rx', 8);
-    g.appendChild(rect);
-    const text = document.createElementNS(svgNS, 'text');
-    text.setAttribute('x', 40);
-    text.setAttribute('y', 22);
-    text.setAttribute('text-anchor', 'middle');
-    text.textContent = truncateLabel(n.label);
-    g.appendChild(text);
-    g.addEventListener('click', () => selectGraphNode(n.path));
-    svg.appendChild(g);
-  });
-
-  const wrapper = document.createElement('div');
-  wrapper.className = 'graph-zoom-wrapper';
-  wrapper.id = 'graphZoomWrapper';
-  wrapper.appendChild(svg);
-  container.appendChild(wrapper);
-
-  fitGraphToView(true);
-}
-
-function applyGraphZoom() {
-  const wrapper = document.getElementById('graphZoomWrapper');
-  if (wrapper) wrapper.style.transform = 'scale(' + graphZoom + ')';
-}
-
-function fitGraphToView(centerTop) {
-  const container = document.getElementById('graphCanvas');
-  const containerWidth = container.clientWidth || 320;
-  if (graphNaturalWidth > 0) {
-    graphZoom = Math.min(1, (containerWidth - 16) / graphNaturalWidth);
-  } else {
-    graphZoom = 1;
-  }
-  applyGraphZoom();
-  requestAnimationFrame(() => {
-    const scaledWidth = graphNaturalWidth * graphZoom;
-    container.scrollLeft = Math.max(0, (scaledWidth - containerWidth) / 2);
-    if (centerTop) container.scrollTop = 0;
-  });
-}
-
-document.getElementById('graphZoomIn').addEventListener('click', () => {
-  graphZoom = Math.min(3, graphZoom + 0.15);
-  applyGraphZoom();
-});
-document.getElementById('graphZoomOut').addEventListener('click', () => {
-  graphZoom = Math.max(0.15, graphZoom - 0.15);
-  applyGraphZoom();
-});
-document.getElementById('graphZoomFit').addEventListener('click', () => fitGraphToView(false));
-
-function selectGraphNode(path) {
-  const panel = document.getElementById('graphDetails');
-  const value = getAtPath(root, path);
-  const type = typeOf(value);
-  panel.innerHTML = '';
-
-  const title = document.createElement('div');
-  title.className = 'graph-details-title';
-  title.textContent = path.length ? path.map((p) => String(p)).join(' → ') : 'root';
-  panel.appendChild(title);
-
-  if (path.length) {
-    const parent = getAtPath(root, path.slice(0, -1));
-    if (!Array.isArray(parent)) {
-      const keyInput = document.createElement('input');
-      keyInput.value = path[path.length - 1];
-      keyInput.addEventListener('change', () => { renameKey(path, keyInput.value); selectGraphNode(path.slice(0, -1).concat([keyInput.value])); });
-      panel.appendChild(keyInput);
-    }
-  }
-
-  panel.appendChild(buildValueCellControls(value, path, type));
-
-  if (type === 'object' || type === 'array') {
-    const addBtn = document.createElement('button');
-    addBtn.className = 'mini-btn';
-    addBtn.textContent = type === 'array' ? '+ Add item' : '+ Add key';
-    addBtn.addEventListener('click', () => {
-      if (type === 'array') value.push('');
-      else value[uniqueKey(value, 'newKey')] = '';
-      afterChange();
-      selectGraphNode(path);
-    });
-    panel.appendChild(addBtn);
-  }
-
-  if (path.length) {
-    const delBtn = document.createElement('button');
-    delBtn.className = 'mini-btn danger';
-    delBtn.textContent = 'Delete this node';
-    delBtn.addEventListener('click', () => {
-      deleteAtPath(root, path);
-      afterChange();
-      panel.innerHTML = '';
-      const empty = document.createElement('p');
-      empty.className = 'graph-details-empty';
-      empty.textContent = 'Tap a node above to view or edit it.';
-      panel.appendChild(empty);
-    });
-    panel.appendChild(delBtn);
-  }
-}
-
 // ---------- Code view ----------
 function initCodeView() {
   const mount = document.getElementById('codeMount');
@@ -578,12 +287,40 @@ function applyCodeChange(text) {
     hideError();
     commitHistory();
     renderTree();
-    renderTable();
-    renderGraph();
     saveToStorage();
   } catch (e) {
     showError('Invalid JSON: ' + e.message);
   }
+}
+
+// Code window fills the browser height from its top edge down to the footer.
+function sizeCodeView() {
+  const pane = document.getElementById('viewCode');
+  if (!pane.classList.contains('active') || document.getElementById('appScreen').style.display === 'none') return;
+  const mount = document.getElementById('codeMount');
+  const footer = document.querySelector('footer');
+  const footerSpace = footer.offsetHeight
+    + parseFloat(getComputedStyle(footer).marginTop)
+    + parseFloat(getComputedStyle(document.body).paddingBottom);
+  const top = mount.getBoundingClientRect().top + window.scrollY;
+  const h = Math.max(240, Math.floor(window.innerHeight - top - footerSpace) - 2); // -2: mount border
+  if (cmEditor) {
+    if (cmEditor.getWrapperElement().offsetHeight !== h) cmEditor.setSize(null, h);
+  } else {
+    const ta = document.getElementById('codeFallback');
+    if (ta) ta.style.height = h + 'px';
+  }
+}
+window.addEventListener('resize', sizeCodeView);
+// Re-size when anything above the code window appears, disappears or changes height.
+if (window.ResizeObserver) {
+  const codeLayoutObserver = new ResizeObserver(() => sizeCodeView());
+  ['postLoadDropZone', 'postLoadPrompt', 'errorBanner', 'codeFallbackNote'].forEach((id) => {
+    codeLayoutObserver.observe(document.getElementById(id));
+  });
+  ['header', '.toolbar', '.view-tabs', 'footer'].forEach((sel) => {
+    codeLayoutObserver.observe(document.querySelector(sel));
+  });
 }
 
 function syncCodeView() {
@@ -631,7 +368,7 @@ function undo() {
   historyIndex--;
   suppressHistory = true;
   root = JSON.parse(history[historyIndex]);
-  renderTree(); renderTable(); renderGraph(); syncCodeView();
+  renderTree(); syncCodeView();
   suppressHistory = false;
   updateUndoRedoButtons();
   saveToStorage();
@@ -642,7 +379,7 @@ function redo() {
   historyIndex++;
   suppressHistory = true;
   root = JSON.parse(history[historyIndex]);
-  renderTree(); renderTable(); renderGraph(); syncCodeView();
+  renderTree(); syncCodeView();
   suppressHistory = false;
   updateUndoRedoButtons();
   saveToStorage();
@@ -681,8 +418,6 @@ function loadFromStorage() {
 // ---------- Render orchestration ----------
 function renderAll() {
   renderTree();
-  renderTable();
-  renderGraph();
   syncCodeView();
 }
 
@@ -699,8 +434,10 @@ document.querySelectorAll('.view-tab').forEach((btn) => {
     btn.classList.add('active');
     document.querySelectorAll('.view-pane').forEach((p) => p.classList.remove('active'));
     document.getElementById('view' + btn.dataset.view).classList.add('active');
-    if (btn.dataset.view === 'Code' && cmEditor) cmEditor.refresh();
-    if (btn.dataset.view === 'Graph') fitGraphToView(false);
+    if (btn.dataset.view === 'Code') {
+      sizeCodeView();
+      if (cmEditor) cmEditor.refresh();
+    }
   });
 });
 
@@ -1109,6 +846,7 @@ function openApp(resetHistory) {
   }
   initCodeView();
   renderAll();
+  sizeCodeView();
   updateUndoRedoButtons();
   saveToStorage();
 }

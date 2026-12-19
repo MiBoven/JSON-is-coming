@@ -1,9 +1,9 @@
 {
   "name": "JSON is Coming",
   "subdomain": "json.michels.world",
-  "tagline": "But Still Thursday though",
-  "description": "Liest, bearbeitet und erstellt JSON-Dateien komplett im Browser – als Baum, Tabelle, Code oder Graph, inklusive CSV/XML/YAML-Import und -Export.",
+  "tagline": "But Friday is still on an Island",
+  "description": "Liest, bearbeitet und erstellt JSON-Dateien komplett im Browser – als Baum oder Code, inklusive CSV/XML/YAML-Import und -Export.",
   "icon": "/icons/android-chrome-192x192.png",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "tags": ["json", "editor", "entwicklertools"]
 }

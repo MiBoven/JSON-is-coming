@@ -1,6 +1,6 @@
 # JSON is Coming
 
-*But Still Thursday though.*
+*But Friday is still on an Island.*
 
 A privacy-friendly web app for reading, editing, and creating JSON files — entirely in your browser. No file is ever uploaded to a server.
 
@@ -9,13 +9,11 @@ A privacy-friendly web app for reading, editing, and creating JSON files — ent
 ## Features
 
 - Load a file (upload, drag & drop, or the menu's Import) in **JSON, JSON5/JSONC (comments + trailing commas), CSV, XML, or YAML** — format is auto-detected from the file extension — paste raw JSON text instead (hidden by default, one tap away), or start a brand-new empty JSON from scratch
-- Four fully synchronized, fully editable views — edit in any one of them and the others update instantly:
+- Two fully synchronized, fully editable views — edit in either one and the other updates instantly:
   - **Tree** — collapsible tree with inline key/value editing, a type selector per node (string, number, boolean, null, object, array), and buttons to add or delete keys/items
-  - **Code** — a text editor showing the raw, formatted JSON, with live validation as you type (comments and trailing commas are tolerated) and a dark theme that follows the app's Dark Mode (see [Code view](#code-view) below)
-  - **Graph** — an auto-laid-out node diagram of the whole structure, automatically zoomed to fit the whole tree with manual +/−/Fit controls; tap a node to see and edit it in the details panel below the graph
-  - **Table** — nested tables: objects and arrays render as tables, and any object/array *value* renders as another table inside its cell, however deep it goes
+  - **Code** — a text editor showing the raw, formatted JSON, with live validation as you type (comments and trailing commas are tolerated) and a dark theme that follows the app's Dark Mode (see [Code view](#code-view) below). The code window fills the browser height down to the footer and always shows a horizontal scrollbar for long lines
 - Changing a node's type (e.g. turning a string into an object) resets it to a sensible empty default for that type, so you can build out structure from nothing
-- Renaming a key, deleting a node, or adding a key/item is available from every view
+- Renaming a key, deleting a node, or adding a key/item is available in the Tree view (or by editing the Code directly)
 - Click the filename in the toolbar to rename the file
 - **Undo/redo** with full multi-step history (toolbar buttons, plus Ctrl/Cmd+Z and Ctrl/Cmd+Y or Shift+Ctrl/Cmd+Z)
 - **Autosave**: your file is saved to `localStorage` after every change and restored automatically next time you open the app — even after closing the tab or the whole browser
@@ -24,8 +22,8 @@ A privacy-friendly web app for reading, editing, and creating JSON files — ent
 - Invalid JSON (typed in the Code view, or pasted) is caught immediately with an error message — nothing is lost, you just get pointed at the mistake
 - Quick Copy/Download icon buttons in the toolbar always work with plain JSON; the menu's Export offers all four formats
 - "Close file" clears the autosaved session for that file — download first if you want to keep it
-- Dark mode by default (toggle in the ⋮ menu), and a fullscreen button in the header
-- Mobile-first layout — all four views and every action are usable from a phone
+- Dark mode by default (toggle in the ⋮ menu), and a fullscreen button in the header — in fullscreen the layout uses the full screen width
+- Mobile-first layout — both views and every action are usable from a phone
 - Installable as an app on Android/desktop Chrome and iOS Safari, and works offline afterwards (see [Installing as an app](#installing-as-an-app-pwa) below)
 - 100% client-side: no backend, no analytics, no file ever leaves the device
 
@@ -73,14 +71,14 @@ To keep this repo dependency-free and under your control (same principle as the 
 
 ## Example files
 
-The `examples/` folder has five ready-made JSON files to try every view against:
+The `examples/` folder has five ready-made JSON files to try out:
 
 | File | What it's good for |
 |---|---|
 | `01-simple-flat.json` | Flat key/value pairs, all primitive types |
 | `02-nested-object.json` | Moderate 2–3 level nesting |
-| `03-array-of-objects.json` | Array of objects — good for the Table view |
-| `04-deeply-nested.json` | 5+ levels deep — stress-tests Tree and Graph |
+| `03-array-of-objects.json` | Array of objects |
+| `04-deeply-nested.json` | 5+ levels deep — stress-tests the Tree view |
 | `05-edge-cases.json` | Empty object/array, unicode, big numbers, mixed-type array |
 
 ## Installing as an app (PWA)
@@ -93,7 +91,7 @@ The app is installable — on Android/desktop Chrome via the menu's "Install app
 
 - `index.html` — markup and screen structure
 - `style.css` — all styling
-- `app.js` — app logic (state, the four views, file/paste/new handling, import/export, menu)
+- `app.js` — app logic (state, the Tree and Code views, file/paste/new handling, import/export, menu)
 - `manifest.json` — web app manifest (installability)
 - `meta.json` — app metadata (name, tagline, description, icon, version, tags) read by the `apps.michels.world` listing
 - `sw.js` — service worker (offline caching)
@@ -107,7 +105,7 @@ The app is installable — on Android/desktop Chrome via the menu's "Install app
 
 ## Browser support
 
-Works in all modern browsers (Chrome, Safari, Firefox, Edge). Uses `navigator.clipboard` for the Copy button, `Blob`/`URL.createObjectURL` for downloads, the native `DOMParser`/`XMLSerializer` for XML, and inline SVG for the Graph view — all standard in current browsers.
+Works in all modern browsers (Chrome, Safari, Firefox, Edge). Uses `navigator.clipboard` for the Copy button, `Blob`/`URL.createObjectURL` for downloads, the native `DOMParser`/`XMLSerializer` for XML — all standard in current browsers.
 
 ## Changelog
 

@@ -1,5 +1,13 @@
 # Changelog
 
+### 0.6.0 — 2026-12-19 — New subtitle, Graph/Table removed, bigger code window
+- New subtitle: "But Friday is still on an Island" (header, About, manifest, Open Graph and the `meta.json` tagline shown on `apps.michels.world`)
+- Removed the Graph and Table views — the app now has just Tree and Code
+- The code window now fills the browser height from its top edge down to the footer, and re-sizes with the window, fullscreen and banners appearing above it
+- The code window always shows a horizontal scrollbar, like the vertical one
+- In fullscreen the layout drops the 720px max width and uses the whole screen width
+- Native scrollbars and form controls now follow the dark theme
+
 ### 0.5.1 — 2026-12-03 — Icons folder, manifest.json, meta.json, Open Graph
 - Moved the 5 PNG icons into an `icons/` subfolder, matching the rest of the suite (`favicon.ico` stays at the repo root); this is also what the `apps.michels.world` listing and other apps expect
 - Renamed `site.webmanifest` back to `manifest.json` — the actual suite-wide name, confirmed via Scanager and Videcutto (my earlier assumption that `site.webmanifest` was the standard was wrong)
