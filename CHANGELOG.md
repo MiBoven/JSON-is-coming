@@ -1,5 +1,10 @@
 # Changelog
 
+### 0.6.1 — 2026-12-19 — Built-in examples, cleanup
+- The five example JSONs are now built into the app: the welcome screen shows a "Show an example" row, and tapping one opens it in the editor (works offline too)
+- Removed the `examples/` folder from the repo, since the examples now live in `app.js`
+- Removed leftovers: the old root-level icon PNGs and `site.webmanifest` (duplicates of `icons/` and `manifest.json` since 0.5.1), and an empty `vendor/js-yaml/temp.tmp`
+
 ### 0.6.0 — 2026-12-19 — New subtitle, Graph/Table removed, bigger code window
 - New subtitle: "But Friday is still on an Island" (header, About, manifest, Open Graph and the `meta.json` tagline shown on `apps.michels.world`)
 - Removed the Graph and Table views — the app now has just Tree and Code

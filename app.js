@@ -725,6 +725,143 @@ document.getElementById('pasteLoadBtn').addEventListener('click', () => {
   }
 });
 
+// ---------- Built-in examples (shown on the welcome screen) ----------
+const EXAMPLES = [
+  {
+    file: 'example-simple-flat.json',
+    label: "Simple, flat",
+    hint: "Flat key/value pairs, all primitive types",
+    data: {
+      "title": "Friday the 13th",
+      "releaseYear": 1980,
+      "runtimeMinutes": 95,
+      "isSlasher": true,
+      "sequelCount": 11,
+      "director": "Sean S. Cunningham",
+      "tagline": null
+    },
+  },
+  {
+    file: 'example-nested-object.json',
+    label: "Nested object",
+    hint: "2–3 levels of nesting",
+    data: {
+      "user": {
+        "name": "Alex Voorhees",
+        "age": 29,
+        "address": {
+          "street": "Camp Crystal Lake Rd",
+          "city": "Blairstown",
+          "zip": "07825"
+        },
+        "preferences": {
+          "theme": "dark",
+          "notifications": true,
+          "favoriteDays": [
+            "Friday",
+            "Thursday"
+          ]
+        }
+      },
+      "accountActive": true
+    },
+  },
+  {
+    file: 'example-array-of-objects.json',
+    label: "Array of objects",
+    hint: "A list of similar records",
+    data: {
+      "movies": [
+        {
+          "title": "Friday the 13th",
+          "year": 1980,
+          "rating": 6.4
+        },
+        {
+          "title": "Friday the 13th Part 2",
+          "year": 1981,
+          "rating": 6.1
+        },
+        {
+          "title": "Friday the 13th Part III",
+          "year": 1982,
+          "rating": 5.6
+        },
+        {
+          "title": "Jason Lives",
+          "year": 1986,
+          "rating": 6.1
+        }
+      ],
+      "totalMovies": 4
+    },
+  },
+  {
+    file: 'example-deeply-nested.json',
+    label: "Deeply nested",
+    hint: "5+ levels deep",
+    data: {
+      "campCrystalLake": {
+        "mainCabin": {
+          "storageRoom": {
+            "lockedChest": {
+              "innerBox": {
+                "note": "You really dug this deep? Respect.",
+                "coordinates": {
+                  "lat": 41.0,
+                  "lng": -74.8
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+  },
+  {
+    file: 'example-edge-cases.json',
+    label: "Edge cases",
+    hint: "Empty object/array, unicode, big numbers, mixed-type array",
+    data: {
+      "emptyObject": {},
+      "emptyArray": [],
+      "unicodeText": "Vörhees – café – 日本語 – 🔪",
+      "bigNumber": 9007199254740991,
+      "negativeNumber": -13,
+      "floatNumber": 3.14159,
+      "booleans": [
+        true,
+        false
+      ],
+      "nullValue": null,
+      "mixedArray": [
+        1,
+        "two",
+        false,
+        null,
+        {
+          "nested": true
+        }
+      ]
+    },
+  }
+];
+
+const exampleList = document.getElementById('exampleList');
+EXAMPLES.forEach((ex) => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'example-btn';
+  btn.title = ex.hint;
+  btn.textContent = ex.label;
+  btn.addEventListener('click', () => {
+    root = JSON.parse(JSON.stringify(ex.data)); // fresh copy, so edits never touch the original
+    currentFileName = ex.file;
+    openApp(true);
+  });
+  exampleList.appendChild(btn);
+});
+
 // ---------- Compare screen ----------
 let compareData = null; // { a, b, nameA, nameB }
 

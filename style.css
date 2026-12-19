@@ -114,7 +114,14 @@ input[type=file] { display: none; }
 }
 
 .welcome-examples { margin-top: 22px; font-size: 12.5px; color: var(--text-secondary); }
-.welcome-examples code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.welcome-examples p { margin: 0 0 8px; }
+.example-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.example-btn {
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.example-btn:hover { border-color: var(--accent); }
+.example-btn:active { opacity: .8; }
 
 /* ---------- Compare screen ---------- */
 .compare-header { display: flex; gap: 12px; margin-bottom: 10px; }

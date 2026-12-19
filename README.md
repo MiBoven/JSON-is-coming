@@ -69,17 +69,17 @@ To keep this repo dependency-free and under your control (same principle as the 
 
 (Check [cdnjs.com/libraries/codemirror](https://cdnjs.com/libraries/codemirror) for a newer 5.x version if you'd like — any 5.x release works the same way.) If any file is missing, the browser silently skips it and the Code view uses its plain-text fallback instead — nothing breaks.
 
-## Example files
+## Built-in examples
 
-The `examples/` folder has five ready-made JSON files to try out:
+The welcome screen has a "Show an example" row with five built-in JSON examples (they live in `app.js`, so they also work offline). Tap one to open it in the editor:
 
-| File | What it's good for |
+| Example | What it's good for |
 |---|---|
-| `01-simple-flat.json` | Flat key/value pairs, all primitive types |
-| `02-nested-object.json` | Moderate 2–3 level nesting |
-| `03-array-of-objects.json` | Array of objects |
-| `04-deeply-nested.json` | 5+ levels deep — stress-tests the Tree view |
-| `05-edge-cases.json` | Empty object/array, unicode, big numbers, mixed-type array |
+| Simple, flat | Flat key/value pairs, all primitive types |
+| Nested object | Moderate 2–3 level nesting |
+| Array of objects | A list of similar records |
+| Deeply nested | 5+ levels deep — stress-tests the Tree view |
+| Edge cases | Empty object/array, unicode, big numbers, mixed-type array |
 
 ## Installing as an app (PWA)
 
@@ -97,7 +97,6 @@ The app is installable — on Android/desktop Chrome via the menu's "Install app
 - `sw.js` — service worker (offline caching)
 - `favicon.ico` — at the repo root for crawlers
 - `icons/` — `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`
-- `examples/` — sample JSON files, see above
 - `vendor/codemirror/` — not included, add yourself (see [Vendoring CodeMirror](#vendoring-codemirror))
 - `vendor/js-yaml/` — not included, add yourself (see [Vendoring js-yaml](#vendoring-js-yaml-for-yaml-importexport))
 - `CHANGELOG.md` — version history
